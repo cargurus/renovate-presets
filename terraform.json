@@ -19,10 +19,9 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "CarGurus tflint ruleset",
+      "description": "tflint rulesets (aws, cargurus, any future plugin)",
       "matchManagers": ["tflint-plugin"],
-      "matchPackageNames": ["cargurus-hcp-terraform/tflint-ruleset-cargurus"],
-      "groupName": "cargurus tflint ruleset"
+      "groupName": "tflint rulesets"
     }
   ]
 }
