@@ -4,58 +4,25 @@
   "extends": ["local>cargurus/renovate-presets:default"],
   "enabledManagers": ["terraform", "tflint-plugin"],
   "labels": ["dependencies", "terraform"],
+  "major": { "enabled": false },
   "packageRules": [
     {
-      "description": "AWS provider - allow 5.x and 6.x",
+      "description": "Providers: minor/patch within the repo's declared ~> range (mirrors infrastructure-live)",
       "matchManagers": ["terraform"],
       "matchDatasources": ["terraform-provider"],
-      "matchPackageNames": ["hashicorp/aws"],
-      "allowedVersions": ">=5.0.0, <7.0.0",
-      "groupName": "aws provider",
-      "schedule": ["before 6am on monday"]
+      "rangeStrategy": "in-range-only"
     },
     {
-      "description": "Vault provider - allow 4.x and 5.x",
-      "matchManagers": ["terraform"],
-      "matchDatasources": ["terraform-provider"],
-      "matchPackageNames": ["hashicorp/vault"],
-      "allowedVersions": ">=4.0.0, <6.0.0",
-      "groupName": "vault provider",
-      "schedule": ["before 6am on monday"]
-    },
-    {
-      "description": "Other HashiCorp providers",
-      "matchManagers": ["terraform"],
-      "matchDatasources": ["terraform-provider"],
-      "matchPackageNames": [
-        "hashicorp/hcp", "hashicorp/tfe", "hashicorp/http", "hashicorp/random",
-        "hashicorp/time", "hashicorp/null", "hashicorp/local", "hashicorp/external",
-        "hashicorp/template"
-      ],
-      "groupName": "hashicorp providers",
-      "schedule": ["before 6am on monday"]
-    },
-    {
-      "description": "Ignore CarGurus internal Terraform modules",
+      "description": "Modules: bump the pinned version to new releases (internal cargurus modules pin exact versions)",
       "matchManagers": ["terraform"],
       "matchDatasources": ["terraform-module"],
-      "matchPackageNames": ["app.terraform.io/cargurus/**", "app.terraform.io/cargurus-dev/**"],
-      "enabled": false
-    },
-    {
-      "description": "External (non-CarGurus) Terraform modules",
-      "matchManagers": ["terraform"],
-      "matchDatasources": ["terraform-module"],
-      "matchPackageNames": ["!app.terraform.io/cargurus/**", "!app.terraform.io/cargurus-dev/**"],
-      "groupName": "external terraform modules",
-      "schedule": ["before 6am on monday"]
+      "rangeStrategy": "bump"
     },
     {
       "description": "CarGurus tflint ruleset",
       "matchManagers": ["tflint-plugin"],
       "matchPackageNames": ["cargurus-hcp-terraform/tflint-ruleset-cargurus"],
-      "groupName": "cargurus tflint ruleset",
-      "schedule": ["before 6am on monday"]
+      "groupName": "cargurus tflint ruleset"
     }
   ]
 }
