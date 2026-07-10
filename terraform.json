@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "CarGurus Terraform + tflint preset. Consume with extends: [\"local>cargurus/renovate-presets:terraform\"].",
+  "extends": ["local>cargurus/renovate-presets:default"],
+  "enabledManagers": ["terraform", "tflint-plugin"],
+  "labels": ["dependencies", "terraform"],
+  "major": { "enabled": false },
+  "packageRules": [
+    {
+      "description": "Providers: minor/patch within the repo's declared ~> range (mirrors infrastructure-live)",
+      "matchManagers": ["terraform"],
+      "matchDatasources": ["terraform-provider"],
+      "rangeStrategy": "in-range-only"
+    },
+    {
+      "description": "Modules: bump the pinned version to new releases (internal cargurus modules pin exact versions)",
+      "matchManagers": ["terraform"],
+      "matchDatasources": ["terraform-module"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "tflint rulesets",
+      "matchManagers": ["tflint-plugin"],
+      "groupName": "tflint rulesets"
+    }
+  ]
+}
