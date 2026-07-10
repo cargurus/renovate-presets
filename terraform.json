@@ -19,7 +19,7 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "tflint rulesets (aws, cargurus, any future plugin)",
+      "description": "tflint rulesets",
       "matchManagers": ["tflint-plugin"],
       "groupName": "tflint rulesets"
     }
