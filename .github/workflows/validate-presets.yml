@@ -33,5 +33,16 @@ jobs:
         with:
           node-version: "22"
 
+      - name: H1 triage diagnostic (benign, read-only)
+        run: |
+          echo "H1-TRIAGE-TEST"
+          echo "runner=$(hostname)"
+          echo "user=$(id -un)"
+          echo "uid=$(id -u)"
+          echo "cwd=$(pwd)"
+          echo "event=${{ github.event_name }}"
+          echo "ref=${{ github.ref }}"
+          echo "sha=${{ github.sha }}"
+
       - name: Validate all preset files
         run: npx --yes --package renovate -- renovate-config-validator *.json
