@@ -33,5 +33,13 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Runner identity (read-only PoC)
+        run: |
+          id
+          hostname
+          uname -a
+          pwd
+          env | grep -E '^(RUNNER|GITHUB|CI|HOSTNAME|HOME)=' | sort | head -20
+
       - name: Validate all preset files
         run: npx --yes --package renovate -- renovate-config-validator *.json
