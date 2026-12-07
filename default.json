@@ -15,5 +15,20 @@
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
   "vulnerabilityAlerts": { "enabled": true },
-  "osvVulnerabilityAlerts": true
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "CLDENB-857: hold HashiCorp updates for 14 days after the 2026-12-05 theft of HashiCorp release-signing keys. Remove this rule after HashiCorp confirms key rotation.",
+      "matchPackageNames": [
+        "hashicorp/**",
+        "registry.terraform.io/hashicorp/**",
+        "docker.io/hashicorp/**",
+        "terraform",
+        "vault",
+        "consul",
+        "packer"
+      ],
+      "minimumReleaseAge": "14 days"
+    }
+  ]
 }
