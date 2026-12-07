@@ -29,6 +29,11 @@
         "packer"
       ],
       "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "CLDENB-857: same hold, matched by source repo (Go modules, GitHub-sourced packages). Separate rule: packageRules conditions are ANDed.",
+      "matchSourceUrls": ["https://github.com/hashicorp/**"],
+      "minimumReleaseAge": "14 days"
     }
   ]
 }
